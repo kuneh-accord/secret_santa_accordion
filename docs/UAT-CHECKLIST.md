@@ -1,11 +1,11 @@
 # UAT checklist
 
-Use the sample files. Use `npm run dev` and open `http://localhost:5173`. Use the gear to reach the organizer area.
+Use the sample files. Use `npm run dev` and open `http://localhost:5173`. Use the Organizer button to reach the organizer area.
 Each tester makes their own key on the **Create my key** page and pastes the code into the sample's "Your key code" column (the sample file already has fake codes, so for the reveal test replace a few with real ones).
 
 ## A. Participant site and organizer sign-in
-- [ ] `http://localhost:5173/` shows the participant start page. The header has only **Reveal my match** and a small gear.
-- [ ] The gear opens **Organizer sign-in**. A wrong password is refused. The default password works. **Change password** works, and **Sign out** locks again.
+- [ ] `http://localhost:5173/` shows the participant start page. The header has **Create my key**, **Fill the form**, **Reveal my match** and an **Organizer** button.
+- [ ] The Organizer button opens **Organizer sign-in**. A wrong password is refused. The default password works. **Change password** works, and **Sign out** locks again.
 
 ## B. Organizer: set up and import
 - [ ] `/#/organizer` > Set up: enter an event name, a reveal time **in the past** (for testing) and an exchange date.

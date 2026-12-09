@@ -1,5 +1,6 @@
 {
   "name": "accordion-secret-santa",
+  "description": "Team-based Secret Santa for Accordion India. Participants hold their own private key and the organizer cannot open any match.",
   "private": true,
   "version": "1.0.0",
   "type": "module",

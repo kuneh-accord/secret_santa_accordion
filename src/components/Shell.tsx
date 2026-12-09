@@ -3,7 +3,7 @@ import { APP_NAME, FORM_URL } from "../lib/config.ts";
 
 /**
  * Two clearly separate experiences:
- *  - "participant" (default): what every colleague sees. A small gear link leads to organizer settings.
+ *  - "participant" (default): what every colleague sees. A clear Organizer button leads to organizer settings.
  *  - "organizer": a distinct, labelled admin area with its own banner and a way back to the participant site.
  */
 export function Shell({ route, mode = "participant", children }: { route: string; mode?: "participant" | "organizer"; children: ReactNode }) {

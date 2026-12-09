@@ -1,0 +1,5 @@
+# Netlify and Cloudflare Pages read this file. It makes sure people always get the latest pairings.json.
+/pairings.json
+  Cache-Control: no-cache, no-store, must-revalidate
+/index.html
+  Cache-Control: no-cache

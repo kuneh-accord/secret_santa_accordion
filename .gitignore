@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.log
+# Real draw data must never be committed
+public/pairings.json
+secret-santa-backup-*.json
+.wrangler
+.dev.vars
+.env

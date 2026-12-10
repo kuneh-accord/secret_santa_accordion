@@ -54,7 +54,7 @@ export function CreateKey() {
             <div className="stack stack--tight">
               <div className="row">
                 <a className="btn btn--primary" href={prefilledFormLink(email, made.code)} target="_blank" rel="noreferrer">
-                  Open the form
+                  Next: fill the form
                 </a>
               </div>
               <details className="small">

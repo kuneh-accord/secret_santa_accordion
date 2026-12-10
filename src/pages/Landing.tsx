@@ -1,4 +1,3 @@
-import { FORM_URL } from "../lib/config.ts";
 import { Santa } from "../components/Santa.tsx";
 import { Snow } from "../components/Snow.tsx";
 
@@ -21,11 +20,6 @@ export function Landing() {
           <a className="btn btn--primary" href="#/key">
             Create my key
           </a>
-          {FORM_URL && (
-            <a className="btn" href={FORM_URL} target="_blank" rel="noreferrer">
-              Fill the form
-            </a>
-          )}
           <a className="btn" href="#/reveal">
             Reveal my match
           </a>

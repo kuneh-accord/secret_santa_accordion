@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { APP_NAME, FORM_URL } from "../lib/config.ts";
+import { APP_NAME } from "../lib/config.ts";
 
 /**
  * Two clearly separate experiences:
@@ -39,11 +39,6 @@ export function Shell({ route, mode = "participant", children }: { route: string
           {!organizer && (
             <nav className="nav" aria-label="Main">
               {link("/key", "Create my key")}
-              {FORM_URL && (
-                <a href={FORM_URL} target="_blank" rel="noreferrer">
-                  Fill the form
-                </a>
-              )}
               {link("/reveal", "Reveal my match")}
               <a className="nav__org" href="#/organizer">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">

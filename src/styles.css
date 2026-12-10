@@ -212,3 +212,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .reveal-content { opacity: 1; transform: none; }
 }
 @media print { .topbar, .footer, .steps { display: none; } }
+
+.santa--angry { animation: santa-shake 0.5s ease-in-out 1; }
+@keyframes santa-shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-7px) rotate(-2deg); }
+  30% { transform: translateX(7px) rotate(2deg); }
+  45% { transform: translateX(-5px) rotate(-1.5deg); }
+  60% { transform: translateX(5px) rotate(1.5deg); }
+  80% { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .santa--angry { animation: none; } }

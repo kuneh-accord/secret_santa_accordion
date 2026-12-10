@@ -14,13 +14,17 @@ export function CreateKey() {
   const [again, setAgain] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [mad, setMad] = useState(0);
   const [made, setMade] = useState<{ code: string; secret: string } | null>(null);
 
   const submit = async () => {
     setError(null);
     const insecure = cryptoProblem();
     if (insecure) return setError(insecure);
-    if (!isValidEmail(email)) return setError("Enter your work email.");
+    if (!isValidEmail(email)) {
+      setMad((n) => n + 1);
+      return setError(email.trim() ? "That does not look like a work email. Check it for typos." : "Enter your work email.");
+    }
     if (normalizePasskey(passkey).length < MIN_PASSKEY_LENGTH) return setError(`Use at least ${MIN_PASSKEY_LENGTH} characters.`);
     if (passkey !== again) return setError("The two do not match. Capitals and punctuation do not matter, but the words do.");
     setBusy(true);
@@ -91,7 +95,7 @@ export function CreateKey() {
         </div>
         <div className="field">
           <label htmlFor="email">Work email</label>
-          <input id="email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input id="email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => { setEmail(e.target.value); setMad(0); }} />
         </div>
         <div className="field">
           <label htmlFor="pw">{PASSKEY_PROMPT}</label>
@@ -111,7 +115,7 @@ export function CreateKey() {
       </form>
       <div className="panel-dark panel-dark--centered">
         <Snow />
-        <Santa size={260} />
+        <Santa key={mad} size={260} angry={mad > 0} />
       </div>
     </div>
   );

@@ -106,3 +106,11 @@ describe("locked boxes", () => {
     expect(emailLabel("asha@x.com", salt)).not.toContain("asha");
   });
 });
+
+import { prefilledFormLink } from "../src/lib/form.ts";
+describe("prefilled form link", () => {
+  it("fills in the email and key code, encoded", () => {
+    const url = prefilledFormLink(" a.b+c@accordion.com ", "SSP-1A2B-3C", "https://x/?a=EMAILHERE&b=KEYCODEHERE");
+    expect(url).toBe("https://x/?a=a.b%2Bc%40accordion.com&b=SSP-1A2B-3C");
+  });
+});

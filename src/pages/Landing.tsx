@@ -37,8 +37,8 @@ export function Landing() {
       </div>
     </div>
     <section className="steps-row" aria-label="How it works">
-      <div className="step-card"><span className="n">01</span><h3>Create your key</h3><p className="small">Answer one question. You get two codes.</p></div>
-      <div className="step-card"><span className="n">02</span><h3>Fill the form</h3><p className="small">Paste your key code and add up to three gift ideas.</p></div>
+      <div className="step-card"><span className="n">01</span><h3>Create your key</h3><p className="small">Answer one question. You get a private key to save.</p></div>
+      <div className="step-card"><span className="n">02</span><h3>Fill the form</h3><p className="small">It opens with your key code filled in. Add up to three gift ideas.</p></div>
       <div className="step-card"><span className="n">03</span><h3>Reveal day</h3><p className="small">Enter your email and private key to unwrap your match.</p></div>
     </section>
     </div>

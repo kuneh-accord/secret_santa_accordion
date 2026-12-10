@@ -8,7 +8,7 @@
 | 2 | Your name | Text | The name your gifter will see. |
 | 3 | Your work email | Text | Must match what people type on reveal day. |
 | 4 | Your team | Dropdown | List every team once. A dropdown prevents spelling variants. |
-| 5 | Your key code | Text | Required. People make it on the site's **Create my key** page and paste it here. It starts with `SSP-`. |
+| 5 | Your key code | Text | Required. The site's **Create my key** page opens the form with this filled in (pre-filled link in `src/lib/config.ts`; the question text must match what the link was made from). It starts with `SSP-`. |
 | 6 to 8 | Gift idea 1, 2, 3 | Text | Optional, free text. |
 
 `docs/forms-quick-import.docx` has these questions for Forms' **Quick import**. Replace the placeholder teams with your real ones.

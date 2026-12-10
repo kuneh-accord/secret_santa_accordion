@@ -3,7 +3,8 @@ import { CopyButton } from "../components/CopyButton.tsx";
 import { Notice } from "../components/Notice.tsx";
 import { Santa } from "../components/Santa.tsx";
 import { Snow } from "../components/Snow.tsx";
-import { FORM_URL, MIN_PASSKEY_LENGTH, PASSKEY_PROMPT } from "../lib/config.ts";
+import { FORM_PREFILL_URL, MIN_PASSKEY_LENGTH, PASSKEY_PROMPT } from "../lib/config.ts";
+import { prefilledFormLink } from "../lib/form.ts";
 import { cryptoProblem } from "../lib/browser.ts";
 import { deriveKeyPair, formatPublicKey, formatSecretKey, isValidEmail, normalizePasskey } from "../lib/keys.ts";
 
@@ -37,30 +38,34 @@ export function CreateKey() {
         <div className="stack stack--loose" style={{ justifyContent: "center" }}>
           <div className="stack">
             <p className="eyebrow">Done</p>
-            <h1>Your two codes.</h1>
-            <p className="lede">Paste the key code into the form. Keep the private key: you enter it on reveal day.</p>
+            <h1>Your private key.</h1>
+            <p className="lede">Save it now: you enter it on reveal day. Then open the form, which already has your key code filled in.</p>
           </div>
           <div className="stack stack--tight">
-            <strong>1. Key code (goes in the form)</strong>
-            <div className="codebox">{made.code}</div>
-            <div className="row">
-              <CopyButton text={made.code} label="Copy key code" primary />
-              {FORM_URL && (
-                <a className="btn" href={FORM_URL} target="_blank" rel="noreferrer">
-                  Open the form
-                </a>
-              )}
-            </div>
-          </div>
-          <div className="stack stack--tight">
-            <strong>2. Private key (keep it to yourself)</strong>
+            <strong>Private key (keep it to yourself)</strong>
             <div className="codebox">{made.secret}</div>
             <div className="row">
-              <CopyButton text={made.secret} label="Copy private key" />
+              <CopyButton text={made.secret} label="Copy private key" primary />
               <button type="button" className="btn btn--quiet" onClick={() => { setMade(null); setPasskey(""); setAgain(""); }}>Start again</button>
             </div>
             <p className="small muted">Save it somewhere safe, for example in a note to yourself. Lost it? Come back here and answer the question the same way to get it again.</p>
           </div>
+          {FORM_PREFILL_URL && (
+            <div className="stack stack--tight">
+              <div className="row">
+                <a className="btn btn--primary" href={prefilledFormLink(email, made.code)} target="_blank" rel="noreferrer">
+                  Open the form
+                </a>
+              </div>
+              <details className="small">
+                <summary>Key code not filled in on the form?</summary>
+                <div className="stack stack--tight">
+                  <div className="codebox">{made.code}</div>
+                  <CopyButton text={made.code} label="Copy key code" />
+                </div>
+              </details>
+            </div>
+          )}
         </div>
         <div className="panel-dark panel-dark--centered">
           <Snow />

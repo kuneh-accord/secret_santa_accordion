@@ -23,3 +23,7 @@ export const KEY_KDF_ROUNDS = 600_000;
 
 /** The Microsoft Form link. Paste it between the quotes, then run npm run deploy. Empty hides the "Fill the form" links. */
 export const FORM_URL = "https://forms.cloud.microsoft/r/ZGwSv1gteD";
+
+/** The form's pre-filled link. EMAILHERE and KEYCODEHERE are swapped for the person's own values. */
+export const FORM_PREFILL_URL =
+  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=y0me7bBZ_kWzUIOM49g4DYYiAC7dUyNHolHG94iboIpUNkMwU05KTFZGSVQ2WkhPS1lITUczRVZRVS4u&rd3e8ccb05e634de7a8366cc7191b6835=EMAILHERE&r5d5ddd3af0f946189001dd605f608585=KEYCODEHERE";

@@ -14,8 +14,8 @@ export function SetupStep({ state, run, go }: StepProps) {
     `🎄 ${state.event.name || "Secret Santa"} is on!`,
     "",
     "You will be matched with someone from your own team. To join:",
-    `1. Open ${siteLink}#/key and create your keys. Paste the key code into the form and save your private key: you need it on reveal day.`,
-    "2. Fill in this Microsoft Form (add the form link here). Paste your key code and add up to 3 gift ideas.",
+    `1. Open ${siteLink}#/key and create your key. Save your private key: you need it on reveal day.`,
+    "2. Press Open the form on that page. It opens with your key code filled in. Add up to 3 gift ideas and submit.",
     "",
     `Reveal day: open ${siteLink}#/reveal and enter your work email and private key.`,
   ];
@@ -78,7 +78,7 @@ export function SetupStep({ state, run, go }: StepProps) {
           </table>
         </div>
         <Notice title="Form settings:">
-          Only people in your organization can respond, record name, and one response per person. Add a question for the key code (people paste it from the Create my key page). Column names do not need to match exactly, as you can map columns when importing.
+          Only people in your organization can respond, record name, and one response per person. Add a question for the key code (it is filled in from the Create my key page by the pre-filled link in config.ts). Column names do not need to match exactly, as you can map columns when importing.
         </Notice>
         <p className="small muted">
           Each team's wishlist shows {BOARD_SIZE} ideas, chosen automatically and fairly: first preferences first, then second, then third, picking at random when there are more than fit.

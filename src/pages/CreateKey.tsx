@@ -3,10 +3,10 @@ import { CopyButton } from "../components/CopyButton.tsx";
 import { Notice } from "../components/Notice.tsx";
 import { Santa } from "../components/Santa.tsx";
 import { Snow } from "../components/Snow.tsx";
-import { FORM_PREFILL_URL, MIN_PASSKEY_LENGTH, PASSKEY_PROMPT } from "../lib/config.ts";
+import { EMAIL_DOMAIN, FORM_PREFILL_URL, MIN_PASSKEY_LENGTH, PASSKEY_PROMPT } from "../lib/config.ts";
 import { prefilledFormLink } from "../lib/form.ts";
 import { cryptoProblem } from "../lib/browser.ts";
-import { deriveKeyPair, formatPublicKey, formatSecretKey, isValidEmail, normalizePasskey } from "../lib/keys.ts";
+import { deriveKeyPair, formatPublicKey, formatSecretKey, isValidEmail, isWorkEmail, normalizePasskey } from "../lib/keys.ts";
 
 export function CreateKey() {
   const [email, setEmail] = useState("");
@@ -21,9 +21,9 @@ export function CreateKey() {
     setError(null);
     const insecure = cryptoProblem();
     if (insecure) return setError(insecure);
-    if (!isValidEmail(email)) {
+    if (!isValidEmail(email) || !isWorkEmail(email)) {
       setMad((n) => n + 1);
-      return setError(email.trim() ? "That does not look like a work email. Check it for typos." : "Enter your work email.");
+      return setError(email.trim() ? isValidEmail(email) ? `Use your work email ending @${EMAIL_DOMAIN}.` : "That does not look like a work email. Check it for typos." : "Enter your work email.");
     }
     if (normalizePasskey(passkey).length < MIN_PASSKEY_LENGTH) return setError(`Use at least ${MIN_PASSKEY_LENGTH} characters.`);
     if (passkey !== again) return setError("The two do not match. Capitals and punctuation do not matter, but the words do.");

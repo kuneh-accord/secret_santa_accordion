@@ -7,7 +7,7 @@
 
 import nacl from "tweetnacl";
 import { base32Decode, base32Encode, concatBytes, groupChars, utf8 } from "./encoding.ts";
-import { KEY_KDF_ROUNDS } from "./config.ts";
+import { EMAIL_DOMAIN, KEY_KDF_ROUNDS } from "./config.ts";
 
 const PUBLIC_PREFIX = "SSP";
 const SECRET_PREFIX = "SSK";
@@ -90,4 +90,9 @@ export function generateCode(taken: ReadonlySet<string>): string {
     const code = `${CODE_PREFIX}-${base32Encode(nacl.randomBytes(3)).slice(0, 4)}`;
     if (!taken.has(code)) return code;
   }
+}
+
+/** True when the email belongs to the allowed work domain (or no domain is required). */
+export function isWorkEmail(email: string, domain: string = EMAIL_DOMAIN): boolean {
+  return !domain || normalizeEmail(email).endsWith("@" + domain.toLowerCase());
 }

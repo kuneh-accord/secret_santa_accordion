@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import nacl from "tweetnacl";
 import { base32Decode, base32Encode, b64urlDecode, b64urlEncode } from "../src/lib/encoding.ts";
-import { deriveKeyPair, formatPublicKey, generateCode, formatSecretKey, normalizePasskey, parsePublicKey, parseSecretKey } from "../src/lib/keys.ts";
+import { isWorkEmail, deriveKeyPair, formatPublicKey, generateCode, formatSecretKey, normalizePasskey, parsePublicKey, parseSecretKey } from "../src/lib/keys.ts";
 import { emailLabel, open, seal } from "../src/lib/seal.ts";
 import type { RevealPayload } from "../src/lib/seal.ts";
 
@@ -112,5 +112,14 @@ describe("prefilled form link", () => {
   it("fills in the email and key code, encoded", () => {
     const url = prefilledFormLink(" a.b+c@accordion.com ", "SSP-1A2B-3C", "https://x/?a=EMAILHERE&b=KEYCODEHERE");
     expect(url).toBe("https://x/?a=a.b%2Bc%40accordion.com&b=SSP-1A2B-3C");
+  });
+});
+
+describe("work email check", () => {
+  it("accepts only the work domain", () => {
+    expect(isWorkEmail("Priya.S@Accordion.com")).toBe(true);
+    expect(isWorkEmail("priya@gmail.com")).toBe(false);
+    expect(isWorkEmail("priya@evil-accordion.com")).toBe(false);
+    expect(isWorkEmail("priya@accordion.com.evil.io")).toBe(false);
   });
 });

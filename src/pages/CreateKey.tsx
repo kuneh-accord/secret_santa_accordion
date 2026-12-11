@@ -50,7 +50,7 @@ export function CreateKey() {
               <CopyButton text={made.secret} label="Copy private key" primary />
               <button type="button" className="btn btn--quiet" onClick={() => { setMade(null); setPasskey(""); }}>Start again</button>
             </div>
-            <p className="small muted">Save it somewhere safe, for example in a note to yourself. Lost it? Come back here and answer the question the same way to get it again.</p>
+            <p className="small muted">Save it somewhere safe, for example in a note to yourself.</p>
           </div>
           {FORM_PREFILL_URL && (
             <div className="stack stack--tight">
